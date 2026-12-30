@@ -6,8 +6,8 @@
   <title>Count</title>
   <meta name="description" content="Counts your exercise out loud, every ten seconds.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#4463b3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070d20" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -17,7 +17,10 @@
   <main>
     <p id="message"></p>
     <p id="number"></p>
-    <button id="button" type="button">Start</button>
+    <button id="button" type="button" aria-label="Start">
+      <svg class="start-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5v15l12-7.5z"/></svg>
+      <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+    </button>
   </main>
   <noscript>This app needs JavaScript.</noscript>
   <script type="module" src="app.js"></script>

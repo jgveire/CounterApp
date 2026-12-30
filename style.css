@@ -1,22 +1,33 @@
 :root {
   color-scheme: light dark;
-  --background: #ffffff;
-  --text: #101418;
-  --start: #15803d;
-  --stop: #b91c1c;
+  --gradient-start: #4463b3;
+  --gradient-middle: #3b8cc6;
+  --gradient-end: #42b9e6;
+  --text: #ffffff;
+  --button: rgb(255 255 255 / 0.18);
+  --shadow: rgb(0 20 60 / 0.3);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b0d10;
-    --text: #f4f6f8;
+    --gradient-start: #070d20;
+    --gradient-middle: #0c1f45;
+    --gradient-end: #14407a;
+    --text: #f1f6ff;
+    --button: rgb(255 255 255 / 0.08);
+    --shadow: rgb(0 0 0 / 0.45);
   }
 }
 
 * { box-sizing: border-box; margin: 0; }
 
+html {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(150deg, var(--gradient-start), var(--gradient-middle) 60%, var(--gradient-end)) no-repeat var(--gradient-end);
+}
+
 body {
-  background: var(--background);
   color: var(--text);
   font-family: system-ui, sans-serif;
   -webkit-user-select: none;
@@ -27,52 +38,81 @@ main {
   height: 100vh;
   height: 100dvh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template: "message" auto "number" 1fr "button" auto / 1fr;
   gap: 2vh;
   text-align: center;
   padding:
-    max(5vh, env(safe-area-inset-top))
+    max(6vh, env(safe-area-inset-top))
     max(20px, env(safe-area-inset-right))
-    max(20px, env(safe-area-inset-bottom))
+    max(7vh, env(safe-area-inset-bottom))
     max(20px, env(safe-area-inset-left));
 }
 
 #message {
+  grid-area: message;
   /* Two lines reserved, so long announcements don't move the number. */
   min-height: 2.4em;
   display: grid;
   place-items: center;
-  font-size: min(11vw, 9vh);
-  font-weight: 600;
+  font-size: min(9vw, 7vh);
+  font-weight: 500;
   line-height: 1.2;
+  text-shadow: 0 2px 6px var(--shadow);
 }
 
 #number {
+  grid-area: number;
   align-self: center;
   /* Four digits still fit the width: the limit is 3600. */
-  font-size: min(36vw, 45vh);
-  font-weight: 700;
+  font-size: min(38vw, 42vh);
+  font-weight: 400;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 3px 10px var(--shadow);
 }
 
 #button {
-  width: 100%;
-  max-width: 640px;
-  justify-self: center;
-  min-height: max(20vh, 88px);
-  border: 0;
-  border-radius: 24px;
-  background: var(--start);
-  color: #ffffff;
-  font: inherit;
-  font-size: min(12vw, 10vh);
-  font-weight: 700;
+  grid-area: button;
+  place-self: center;
+  width: min(58vw, 32vh);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 3px solid var(--text);
+  border-radius: 50%;
+  background: var(--button);
+  color: inherit;
+  box-shadow: 0 6px 20px var(--shadow);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-#button.stop { background: var(--stop); }
-#button:active { filter: brightness(0.85); }
-#button:focus-visible { outline: 4px solid var(--text); outline-offset: 4px; }
+#button svg {
+  width: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+#button .stop-icon,
+#button.stop .start-icon { display: none; }
+#button.stop .stop-icon { display: block; }
+
+#button:active { background: rgb(255 255 255 / 0.35); }
+#button:focus-visible { outline: 3px solid var(--text); outline-offset: 6px; }
+
+/* A phone on its side: the button moves next to the number. */
+@media (orientation: landscape) and (max-height: 600px) {
+  main {
+    grid-template: "message button" auto "number button" 1fr / 1fr auto;
+    column-gap: 5vw;
+    padding-right: max(7vw, env(safe-area-inset-right));
+  }
+
+  #message { font-size: min(6vw, 11vh); }
+  #number { font-size: min(24vw, 50vh); }
+  #button { width: min(32vw, 60vh); }
+}

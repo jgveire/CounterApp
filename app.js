@@ -34,7 +34,7 @@ function show(text, value) {
 }
 
 function setButton(running) {
-  button.textContent = running ? 'Stop' : 'Start';
+  button.setAttribute('aria-label', running ? 'Stop' : 'Start');
   button.classList.toggle('stop', running);
 }
 
