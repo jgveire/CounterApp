@@ -18,7 +18,7 @@ const number = document.getElementById('number');
 const button = document.getElementById('button');
 const reset = document.getElementById('reset');
 
-let zeroAt = 0; // Clock time at which "Start" is reached.
+let zeroAt = 0; // Clock time at which "Go" is reached.
 let ticker = null; // Set while a round runs.
 let stoppedAt = null; // Seconds counted when stopped; Start continues from here.
 let lastSecond = null;

@@ -1,6 +1,6 @@
 # Count
 
-Counts your exercise out loud: "Get ready", 5 to 1, "Start", then every ten seconds.
+Counts your exercise out loud: "Get ready", 3 to 1, "Go", then every ten seconds.
 Stop pauses the count, Start continues it, and the reset button goes back to 0.
 After every full minute it adds a random motivation; the settings button turns that off.
 

@@ -19,15 +19,15 @@ test('a round announces everything in order', () => {
     if (say) said.push([s, say]);
   }
   assert.deepEqual(said, [
-    [-8, 'Get ready'], [-5, 'Five'], [-4, 'Four'], [-3, 'Three'], [-2, 'Two'], [-1, 'One'],
-    [0, 'Start'], [10, 'Ten'], [20, 'Twenty'], [30, 'Thirty'],
+    [-6, 'Get ready'], [-3, 'Three'], [-2, 'Two'], [-1, 'One'],
+    [0, 'Go'], [10, 'Ten'], [20, 'Twenty'], [30, 'Thirty'],
   ]);
 });
 
-test('the screen counts 5 to 0, then up', () => {
+test('the screen counts 3 to 0, then up', () => {
   const shown = [];
   for (let s = -LEAD_SECONDS; s <= 3; s++) shown.push(momentAt(s + 0.5).number);
-  assert.deepEqual(shown, [null, null, null, 5, 4, 3, 2, 1, 0, 1, 2, 3]);
+  assert.deepEqual(shown, [null, null, null, 3, 2, 1, 0, 1, 2, 3]);
 });
 
 test('counting finishes at the limit and never goes past it', () => {

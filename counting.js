@@ -1,7 +1,7 @@
 // Pure counting logic: no DOM, no clock, no speech.
-// Time is in seconds relative to "Start": negative before it, positive while counting.
+// Time is in seconds relative to "Go": negative before it, positive while counting.
 
-export const COUNTDOWN_SECONDS = 5;
+export const COUNTDOWN_SECONDS = 3;
 // Long enough for a voice that needs a second to wake up.
 export const GET_READY_SECONDS = 3;
 export const LEAD_SECONDS = GET_READY_SECONDS + COUNTDOWN_SECONDS;
@@ -42,7 +42,7 @@ export function momentAt(time) {
     return { phase: 'ready', second, number: -second, say: toWords(-second) };
   }
   let say = null;
-  if (second === 0) say = 'Start';
+  if (second === 0) say = 'Go';
   else if (second % 10 === 0) say = toWords(second);
   return {
     phase: second >= LIMIT_SECONDS ? 'finished' : 'counting',
