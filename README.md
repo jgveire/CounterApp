@@ -8,7 +8,7 @@ After every full minute it adds a random motivation; the settings button turns t
 - Run the tests: `node --test`
 
 There is no build step. To host it, put these on any https host:
-`index.html`, `style.css`, `app.js`, `counting.js`, `speech.js`, `wake-lock.js`, `ticker.js`, `motivation.js`, `settings.js`,
+`index.html`, `style.css`, `app.js`, `counting.js`, `speech.js`, `wake-lock.js`, `ticker.js`, `motivation.js`, `settings.js`, `press.js`,
 `sw.js`, `manifest.webmanifest` and `icons/`.
 Keeping the screen on, installing and offline use need https (or localhost).
 

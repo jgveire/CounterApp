@@ -2,6 +2,7 @@ import { LEAD_SECONDS, momentAt } from './counting.js';
 import { nextMotivation } from './motivation.js';
 import { motivationEnabled } from './settings.js';
 import { speak, silence } from './speech.js';
+import './press.js';
 import { keepScreenOn, letScreenSleep } from './wake-lock.js';
 
 const TICK_MS = 50;

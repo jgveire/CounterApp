@@ -5,6 +5,7 @@
   --gradient-end: #42b9e6;
   --text: #ffffff;
   --button: rgb(255 255 255 / 0.18);
+  --button-hover: rgb(255 255 255 / 0.3);
   --shadow: rgb(0 20 60 / 0.3);
   --panel: #ffffff;
   --panel-text: #13233f;
@@ -17,6 +18,7 @@
     --gradient-end: #14407a;
     --text: #f1f6ff;
     --button: rgb(255 255 255 / 0.08);
+    --button-hover: rgb(255 255 255 / 0.18);
     --shadow: rgb(0 0 0 / 0.45);
     --panel: #12264a;
     --panel-text: #f1f6ff;
@@ -124,7 +126,28 @@ main {
 #button.stop .start-icon { display: none; }
 #button.stop .stop-icon { display: block; }
 
-.round:active { background: rgb(255 255 255 / 0.35); }
+.round,
+.done { transition: background-color 0.15s, scale 0.18s ease-out; }
+
+/* Only with a mouse: on a touch screen the hover color would stick after a tap. */
+@media (hover: hover) {
+  .round:hover { background: var(--button-hover); }
+  .done:hover { background: #1f5f95; }
+}
+
+.round.pressed { background: rgb(255 255 255 / 0.4); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Shrinks almost at once, so even a quick tap shows it, and eases back slower. */
+  .round.pressed,
+  .done.pressed {
+    scale: 0.9;
+    transition-duration: 0.05s;
+  }
+
+  .done.pressed { scale: 0.97; }
+}
+
 button:focus-visible,
 input:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
 
