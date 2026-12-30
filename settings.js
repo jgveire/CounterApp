@@ -1,26 +1,28 @@
 // The settings screen. Choices are kept on this device only.
 
-const KEY = 'count.motivation';
 const dialog = document.getElementById('settings');
+const countdown = document.getElementById('countdown');
 const motivation = document.getElementById('motivation');
 const gear = document.getElementById('open-settings');
 
-function load() {
+/** Connects a switch to its saved choice, which is on unless it was turned off. */
+function remember(input, key) {
   try {
-    return localStorage.getItem(KEY) !== 'off';
+    input.checked = localStorage.getItem(key) !== 'off';
   } catch {
-    return true; // Storage is blocked: use the default.
+    input.checked = true; // Storage is blocked: use the default.
   }
+  input.addEventListener('change', () => {
+    try {
+      localStorage.setItem(key, input.checked ? 'on' : 'off');
+    } catch {
+      // The choice still applies until the app is closed.
+    }
+  });
 }
 
-motivation.checked = load();
-motivation.addEventListener('change', () => {
-  try {
-    localStorage.setItem(KEY, motivation.checked ? 'on' : 'off');
-  } catch {
-    // The choice still applies until the app is closed.
-  }
-});
+remember(countdown, 'count.countdown');
+remember(motivation, 'count.motivation');
 
 // The panel grows out of the gear, so its animation starts at the center of the gear.
 function aimAtGear() {
@@ -54,4 +56,5 @@ dialog.addEventListener('click', (event) => {
 });
 dialog.addEventListener('close', () => dialog.classList.remove('closing'));
 
+export const countdownEnabled = () => countdown.checked;
 export const motivationEnabled = () => motivation.checked;

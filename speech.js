@@ -32,6 +32,17 @@ export function speak(text) {
   synth.speak(current);
 }
 
+/**
+ * iOS allows speech only after a first one that comes directly from a tap.
+ * Call this in a tap that says nothing itself.
+ */
+export function unlock() {
+  if (!synth) return;
+  current = new SpeechSynthesisUtterance(' ');
+  current.volume = 0;
+  synth.speak(current);
+}
+
 export function silence() {
   if (synth?.speaking || synth?.pending) synth.cancel();
 }

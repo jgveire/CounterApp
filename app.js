@@ -1,7 +1,7 @@
 import { LEAD_SECONDS, momentAt } from './counting.js';
 import { nextMotivation } from './motivation.js';
-import { motivationEnabled } from './settings.js';
-import { speak, silence } from './speech.js';
+import { countdownEnabled, motivationEnabled } from './settings.js';
+import { speak, silence, unlock } from './speech.js';
 import './press.js';
 import { keepScreenOn, letScreenSleep } from './wake-lock.js';
 
@@ -48,21 +48,23 @@ function setButtons(running) {
 }
 
 function start() {
-  if (stoppedAt === null) {
+  if (stoppedAt === null && countdownEnabled()) {
     zeroAt = Date.now() + LEAD_SECONDS * 1000;
     lastSecond = null;
   } else {
-    // Continue without a countdown, and without repeating the last announcement.
-    zeroAt = Date.now() - stoppedAt * 1000;
-    lastSecond = Math.floor(stoppedAt);
-    message.textContent = '';
+    // Count at once, from 0 or from where it stopped, and stay silent until the next announcement.
+    const from = stoppedAt ?? 0;
+    zeroAt = Date.now() - from * 1000;
+    lastSecond = Math.floor(from);
+    show('', lastSecond);
     stoppedAt = null;
+    unlock();
   }
   setButtons(true);
   keepScreenOn();
   ticker = setInterval(tick, TICK_MS);
   backgroundTicker.postMessage(TICK_MS);
-  tick(); // Speaks inside the tap itself, which iOS requires to allow sound.
+  tick(); // Speaks inside the tap itself; see unlock().
 }
 
 function tick() {

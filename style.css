@@ -214,7 +214,7 @@ dialog small {
   opacity: 0.75;
 }
 
-#motivation {
+dialog input {
   appearance: none;
   -webkit-appearance: none;
   flex: none;
@@ -226,7 +226,7 @@ dialog small {
   transition: background 0.15s;
 }
 
-#motivation::before {
+dialog input::before {
   content: "";
   display: block;
   width: 26px;
@@ -237,8 +237,8 @@ dialog small {
   transition: translate 0.15s;
 }
 
-#motivation:checked { background: #2c7fc0; }
-#motivation:checked::before { translate: 24px; }
+dialog input:checked { background: #2c7fc0; }
+dialog input:checked::before { translate: 24px; }
 
 .done {
   padding: 14px;

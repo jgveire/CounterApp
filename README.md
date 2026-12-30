@@ -2,7 +2,8 @@
 
 Counts your exercise out loud: "Get ready", 3 to 1, "Go", then every ten seconds.
 Stop pauses the count, Start continues it, and the reset button goes back to 0.
-After every full minute it adds a random motivation; the settings button turns that off.
+After every full minute it adds a random motivation.
+The settings button turns the countdown and the motivations on or off.
 
 - Run locally: `node serve.mjs`, then open http://localhost:4321
 - Run the tests: `node --test`
