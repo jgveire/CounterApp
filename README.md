@@ -1,6 +1,7 @@
 # Count
 
 Counts your exercise out loud: "Get ready", 5 to 1, "Start", then every ten seconds.
+Stop pauses the count, Start continues it, and the reset button goes back to 0.
 
 - Run locally: `node serve.mjs`, then open http://localhost:4321
 - Run the tests: `node --test`

@@ -17,10 +17,15 @@
   <main>
     <p id="message"></p>
     <p id="number"></p>
-    <button id="button" type="button" aria-label="Start">
-      <svg class="start-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5v15l12-7.5z"/></svg>
-      <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
-    </button>
+    <div id="controls">
+      <button id="reset" type="button" aria-label="Reset to 0" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 7-7H8.5M12 1.5 8.5 5 12 8.5"/></svg>
+      </button>
+      <button id="button" type="button" aria-label="Start">
+        <svg class="start-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5v15l12-7.5z"/></svg>
+        <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+      </button>
+    </div>
   </main>
   <noscript>This app needs JavaScript.</noscript>
   <script type="module" src="app.js"></script>

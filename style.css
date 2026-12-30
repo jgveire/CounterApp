@@ -71,10 +71,21 @@ main {
   text-shadow: 0 3px 10px var(--shadow);
 }
 
-#button {
+#controls {
   grid-area: button;
-  place-self: center;
-  width: min(40.6vw, 22.4vh);
+  display: grid;
+  /* Equal space on both sides keeps the main button centered. */
+  grid-template: "reset button ." auto / 1fr auto 1fr;
+  place-items: center;
+}
+
+#button { grid-area: button; width: min(40.6vw, 22.4vh); }
+/* Pushed to the edge, away from accidental taps. */
+#reset { grid-area: reset; place-self: center start; width: min(17vw, 10vh); }
+#reset svg { width: 62%; }
+#reset[hidden] { display: none; }
+
+button {
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -89,11 +100,12 @@ main {
   -webkit-tap-highlight-color: transparent;
 }
 
-#button svg {
+button svg {
   width: 50%;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 
@@ -101,8 +113,8 @@ main {
 #button.stop .start-icon { display: none; }
 #button.stop .stop-icon { display: block; }
 
-#button:active { background: rgb(255 255 255 / 0.35); }
-#button:focus-visible { outline: 3px solid var(--text); outline-offset: 6px; }
+button:active { background: rgb(255 255 255 / 0.35); }
+button:focus-visible { outline: 3px solid var(--text); outline-offset: 6px; }
 
 /* A phone on its side: the button moves next to the number. */
 @media (orientation: landscape) and (max-height: 600px) {
@@ -114,5 +126,7 @@ main {
 
   #message { font-size: min(6vw, 11vh); }
   #number { font-size: min(24vw, 50vh); }
+  #controls { grid-template: "." 1fr "button" auto "reset" 1fr / auto; }
   #button { width: min(22.4vw, 42vh); }
+  #reset { place-self: end center; width: min(10vw, 17vh); }
 }

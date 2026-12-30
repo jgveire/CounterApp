@@ -13,9 +13,11 @@ const DOUBLE_TAP_MS = 500;
 const message = document.getElementById('message');
 const number = document.getElementById('number');
 const button = document.getElementById('button');
+const reset = document.getElementById('reset');
 
 let zeroAt = 0; // Clock time at which "Start" is reached.
 let ticker = null; // Set while a round runs.
+let stoppedAt = null; // Seconds counted when stopped; Start continues from here.
 let lastSecond = null;
 let messageSecond = 0;
 let lastPress = -Infinity;
@@ -33,15 +35,27 @@ function show(text, value) {
   number.textContent = value ?? '';
 }
 
-function setButton(running) {
-  button.setAttribute('aria-label', running ? 'Stop' : 'Start');
+function setButtons(running) {
+  let label = 'Start';
+  if (running) label = 'Stop';
+  else if (stoppedAt !== null) label = 'Continue';
+  button.setAttribute('aria-label', label);
   button.classList.toggle('stop', running);
+  reset.hidden = running || (stoppedAt === null && number.textContent === '0');
 }
 
 function start() {
-  zeroAt = Date.now() + LEAD_SECONDS * 1000;
-  lastSecond = null;
-  setButton(true);
+  if (stoppedAt === null) {
+    zeroAt = Date.now() + LEAD_SECONDS * 1000;
+    lastSecond = null;
+  } else {
+    // Continue without a countdown, and without repeating the last announcement.
+    zeroAt = Date.now() - stoppedAt * 1000;
+    lastSecond = Math.floor(stoppedAt);
+    message.textContent = '';
+    stoppedAt = null;
+  }
+  setButtons(true);
   keepScreenOn();
   ticker = setInterval(tick, TICK_MS);
   backgroundTicker.postMessage(TICK_MS);
@@ -73,10 +87,15 @@ function tick() {
 }
 
 function stop() {
-  const moment = momentAt(elapsed());
+  const time = elapsed();
+  const moment = momentAt(time);
   silence();
-  if (moment.phase === 'ready') end('Press Start', 0);
-  else end('Stopped', moment.number);
+  if (moment.phase === 'ready') {
+    end('Press Start', 0);
+  } else {
+    if (moment.phase === 'counting') stoppedAt = time;
+    end('Stopped', moment.number);
+  }
 }
 
 function end(text, value) {
@@ -84,8 +103,8 @@ function end(text, value) {
   backgroundTicker.postMessage(0);
   ticker = null;
   letScreenSleep();
-  setButton(false);
   show(text, value);
+  setButtons(false);
 }
 
 button.addEventListener('click', () => {
@@ -94,6 +113,13 @@ button.addEventListener('click', () => {
   lastPress = now;
   if (ticker === null) start();
   else stop();
+});
+
+reset.addEventListener('click', () => {
+  stoppedAt = null;
+  show('Press Start', 0);
+  setButtons(false);
+  button.focus(); // The reset button disappears, so keep the keyboard focus in place.
 });
 
 show('Press Start', 0);
