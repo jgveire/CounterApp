@@ -1,4 +1,6 @@
 import { LEAD_SECONDS, momentAt } from './counting.js';
+import { nextMotivation } from './motivation.js';
+import { motivationEnabled } from './settings.js';
 import { speak, silence } from './speech.js';
 import { keepScreenOn, letScreenSleep } from './wake-lock.js';
 
@@ -72,17 +74,19 @@ function tick() {
   }
   lastSecond = moment.second;
 
+  const say = moment.motivate && motivationEnabled() ? nextMotivation() : moment.say;
+
   number.textContent = moment.number ?? '';
   if (moment.phase === 'ready') {
     message.textContent = 'Get ready';
-  } else if (moment.say) {
-    message.textContent = moment.say;
+  } else if (say) {
+    message.textContent = say;
     messageSecond = moment.second;
   } else if (moment.second - messageSecond >= MESSAGE_SECONDS || message.textContent === 'Get ready') {
     message.textContent = '';
   }
 
-  if (moment.say) speak(moment.say);
+  if (say) speak(say);
   if (moment.phase === 'finished') end('Stopped at 60 minutes', moment.number);
 }
 

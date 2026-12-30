@@ -1,8 +1,9 @@
 // Network first, so a new version shows up at once; the saved copy is used offline.
 
-const CACHE = 'count-v2';
+const CACHE = 'count-v3';
 const FILES = [
   './', 'style.css', 'app.js', 'counting.js', 'speech.js', 'wake-lock.js', 'ticker.js',
+  'motivation.js', 'settings.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 

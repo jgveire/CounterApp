@@ -6,6 +6,8 @@ export const COUNTDOWN_SECONDS = 5;
 export const GET_READY_SECONDS = 3;
 export const LEAD_SECONDS = GET_READY_SECONDS + COUNTDOWN_SECONDS;
 export const LIMIT_SECONDS = 60 * 60;
+// Seconds after each full minute, so the time has been said first.
+export const MOTIVATION_DELAY_SECONDS = 3;
 
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
   'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen',
@@ -28,7 +30,7 @@ export function toWords(n) {
 /**
  * What the app shows and says during the second that contains `time`.
  * `number` is null while only "Get ready" is shown; `say` is null when there is
- * nothing to announce in this second.
+ * nothing to announce in this second. `motivate` is true when it is time for a motivation.
  */
 export function momentAt(time) {
   const second = Math.min(Math.floor(time), LIMIT_SECONDS);
@@ -42,5 +44,11 @@ export function momentAt(time) {
   let say = null;
   if (second === 0) say = 'Start';
   else if (second % 10 === 0) say = toWords(second);
-  return { phase: second >= LIMIT_SECONDS ? 'finished' : 'counting', second, number: second, say };
+  return {
+    phase: second >= LIMIT_SECONDS ? 'finished' : 'counting',
+    second,
+    number: second,
+    say,
+    motivate: second >= 60 && second % 60 === MOTIVATION_DELAY_SECONDS,
+  };
 }

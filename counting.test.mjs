@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { toWords, momentAt, LEAD_SECONDS, LIMIT_SECONDS } from './counting.js';
+import { MOTIVATIONS, nextMotivation } from './motivation.js';
 
 test('numbers are spoken as total seconds', () => {
   const expected = {
@@ -33,4 +34,26 @@ test('counting finishes at the limit and never goes past it', () => {
   assert.equal(momentAt(LIMIT_SECONDS - 0.1).phase, 'counting');
   assert.equal(momentAt(LIMIT_SECONDS).phase, 'finished');
   assert.equal(momentAt(LIMIT_SECONDS + 500).number, LIMIT_SECONDS);
+});
+
+test('a motivation follows every full minute, after the time', () => {
+  const at = [];
+  for (let s = -LEAD_SECONDS; s <= LIMIT_SECONDS; s++) if (momentAt(s).motivate) at.push(s);
+  assert.equal(at.length, 59);
+  assert.deepEqual(at.slice(0, 3), [63, 123, 183]);
+  assert.ok(at.every((s) => momentAt(s).say === null));
+});
+
+test('motivations are random, all used, and never repeated in a row', () => {
+  assert.equal(new Set(MOTIVATIONS).size, 10);
+  const orders = new Set();
+  let previous = null;
+  for (let round = 0; round < 200; round++) {
+    const texts = MOTIVATIONS.map(() => nextMotivation());
+    assert.equal(new Set(texts).size, 10);
+    assert.notEqual(texts[0], previous);
+    previous = texts[9];
+    orders.add(texts.join());
+  }
+  assert.ok(orders.size > 190);
 });
