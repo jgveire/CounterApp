@@ -74,7 +74,7 @@ main {
 #button {
   grid-area: button;
   place-self: center;
-  width: min(58vw, 32vh);
+  width: min(40.6vw, 22.4vh);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -114,5 +114,5 @@ main {
 
   #message { font-size: min(6vw, 11vh); }
   #number { font-size: min(24vw, 50vh); }
-  #button { width: min(32vw, 60vh); }
+  #button { width: min(22.4vw, 42vh); }
 }
