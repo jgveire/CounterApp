@@ -175,6 +175,21 @@ dialog {
 
 dialog::backdrop { background: rgb(0 10 30 / 0.55); }
 
+dialog[open] { animation: grow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+dialog[open]::backdrop { animation: fade 0.3s ease-out; }
+dialog.closing { animation: shrink 0.22s ease-in forwards; }
+dialog.closing::backdrop { animation: fade-out 0.22s ease-in forwards; }
+
+@keyframes grow { from { transform: scale(0.08); opacity: 0; } }
+@keyframes shrink { to { transform: scale(0.08); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] { animation-name: fade; }
+  dialog.closing { animation-name: fade-out; }
+}
+
 dialog form {
   display: grid;
   gap: 24px;
