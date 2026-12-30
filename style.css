@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --text: #101418;
+  --start: #15803d;
+  --stop: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b0d10;
+    --text: #f4f6f8;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+main {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 2vh;
+  text-align: center;
+  padding:
+    max(5vh, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+
+#message {
+  /* Two lines reserved, so long announcements don't move the number. */
+  min-height: 2.4em;
+  display: grid;
+  place-items: center;
+  font-size: min(11vw, 9vh);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#number {
+  align-self: center;
+  /* Four digits still fit the width: the limit is 3600. */
+  font-size: min(36vw, 45vh);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#button {
+  width: 100%;
+  max-width: 640px;
+  justify-self: center;
+  min-height: max(20vh, 88px);
+  border: 0;
+  border-radius: 24px;
+  background: var(--start);
+  color: #ffffff;
+  font: inherit;
+  font-size: min(12vw, 10vh);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#button.stop { background: var(--stop); }
+#button:active { filter: brightness(0.85); }
+#button:focus-visible { outline: 4px solid var(--text); outline-offset: 4px; }

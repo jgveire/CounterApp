@@ -1,0 +1,46 @@
+// Pure counting logic: no DOM, no clock, no speech.
+// Time is in seconds relative to "Start": negative before it, positive while counting.
+
+export const COUNTDOWN_SECONDS = 5;
+// Long enough for a voice that needs a second to wake up.
+export const GET_READY_SECONDS = 3;
+export const LEAD_SECONDS = GET_READY_SECONDS + COUNTDOWN_SECONDS;
+export const LIMIT_SECONDS = 60 * 60;
+
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen',
+  'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+function words(n) {
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+  const [size, name] = n < 1000 ? [100, 'hundred'] : [1000, 'thousand'];
+  return `${words(Math.floor(n / size))} ${name}` + (n % size ? ' ' + words(n % size) : '');
+}
+
+/** 110 -> "One hundred ten" */
+export function toWords(n) {
+  const text = words(n);
+  return text[0].toUpperCase() + text.slice(1);
+}
+
+/**
+ * What the app shows and says during the second that contains `time`.
+ * `number` is null while only "Get ready" is shown; `say` is null when there is
+ * nothing to announce in this second.
+ */
+export function momentAt(time) {
+  const second = Math.min(Math.floor(time), LIMIT_SECONDS);
+
+  if (second < -COUNTDOWN_SECONDS) {
+    return { phase: 'ready', second, number: null, say: second === -LEAD_SECONDS ? 'Get ready' : null };
+  }
+  if (second < 0) {
+    return { phase: 'ready', second, number: -second, say: toWords(-second) };
+  }
+  let say = null;
+  if (second === 0) say = 'Start';
+  else if (second % 10 === 0) say = toWords(second);
+  return { phase: second >= LIMIT_SECONDS ? 'finished' : 'counting', second, number: second, say };
+}
