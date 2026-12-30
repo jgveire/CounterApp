@@ -24,7 +24,13 @@
 html {
   min-height: 100vh;
   min-height: 100dvh;
-  background: linear-gradient(150deg, var(--gradient-start), var(--gradient-middle) 60%, var(--gradient-end)) no-repeat var(--gradient-end);
+  /* iOS fills the status bar with the background color. The first layer gives the
+     whole top edge that same color, so there is no visible border. */
+  background-color: var(--gradient-start);
+  background-image:
+    linear-gradient(var(--gradient-start), transparent 30%),
+    linear-gradient(150deg, var(--gradient-start), var(--gradient-middle) 60%, var(--gradient-end));
+  background-repeat: no-repeat;
 }
 
 body {
