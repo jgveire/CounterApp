@@ -96,7 +96,14 @@ main {
 /* Pushed to the edge, away from accidental taps. */
 #reset { grid-area: reset; place-self: center start; width: min(17vw, 10vh); }
 #reset svg { width: 62%; }
-#reset[hidden] { display: none; }
+#reset { transition: opacity 0.2s ease, visibility 0s linear; }
+#reset[hidden] {
+  display: grid;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, 0.2s;
+}
 
 .round {
   aspect-ratio: 1;
@@ -128,6 +135,11 @@ main {
 
 .round,
 .done { transition: background-color 0.15s, scale 0.18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  #reset { transition-duration: 0s; }
+  #reset[hidden] { transition-delay: 0s; }
+}
 
 /* Only with a mouse: on a touch screen the hover color would stick after a tap. */
 @media (hover: hover) {
