@@ -1,6 +1,7 @@
-// Network first, so a new version shows up at once; the saved copy is used offline.
+// Opens from the saved copy, so starting doesn't wait for the network. Each start also fetches the files in the
+// background, so a new version shows up the next time the app is opened.
 
-const CACHE = 'count-v4';
+const CACHE = 'count-v5';
 const FILES = [
   './', 'style.css', 'app.js', 'counting.js', 'speech.js', 'wake-lock.js', 'ticker.js',
   'motivation.js', 'settings.js', 'press.js',
@@ -21,19 +22,26 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+// Saves the files only when all of them arrived, so the saved copy never mixes two versions.
+async function refresh() {
+  const responses = await Promise.all(FILES.map((file) => fetch(file, { cache: 'no-cache' })));
+  if (!responses.every((response) => response.ok)) return;
+  const cache = await caches.open(CACHE);
+  await Promise.all(FILES.map((file, index) => cache.put(file, responses[index])));
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  if (request.mode === 'navigate') event.waitUntil(refresh().catch(() => { /* Offline: keep the saved copy. */ }));
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
+    const saved = await cache.match(request, { ignoreSearch: true });
+    if (saved) return saved;
     try {
-      const response = await fetch(request);
-      if (response.ok) event.waitUntil(cache.put(request, response.clone()));
-      return response;
+      return await fetch(request);
     } catch {
-      return (await cache.match(request, { ignoreSearch: true }))
-        ?? (request.mode === 'navigate' ? await cache.match('./') : undefined)
-        ?? Response.error();
+      return (request.mode === 'navigate' ? await cache.match('./') : undefined) ?? Response.error();
     }
   })());
 });
