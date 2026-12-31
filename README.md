@@ -7,6 +7,10 @@ The settings button turns the countdown and the motivations on or off.
 
 - Run locally: `node serve.mjs`, then open http://localhost:4321
 - Run the tests: `node --test`
+- Run with Docker: `docker run -p 8080:8080 ghcr.io/jgveire/counterapp`, then open http://localhost:8080
+
+Every push to `main` runs the tests and publishes a new image, tagged `latest` and `sha-<commit>`.
+See `deploy/README.md` for running it on the server.
 
 There is no build step. To host it, put these on any https host:
 `index.html`, `style.css`, `app.js`, `counting.js`, `speech.js`, `wake-lock.js`, `ticker.js`, `motivation.js`, `settings.js`, `press.js`,
