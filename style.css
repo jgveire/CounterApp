@@ -96,13 +96,13 @@ main {
 /* Pushed to the edge, away from accidental taps. */
 #reset { grid-area: reset; place-self: center start; width: min(17vw, 10vh); }
 #reset svg { width: 62%; }
-#reset { transition: opacity 0.2s ease, visibility 0s linear; }
+#reset { transition: opacity 0.3s ease, visibility 0s linear; }
 #reset[hidden] {
   display: grid;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition-delay: 0s, 0.2s;
+  transition-delay: 0s, 0.3s;
 }
 
 .round {
