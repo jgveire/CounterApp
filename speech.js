@@ -4,8 +4,10 @@
 const RATE = 1.25;
 
 const synth = window.speechSynthesis;
+/** @type {SpeechSynthesisVoice | null} */
 let voice = null;
-let current = null; // Kept referenced: some browsers drop an utterance that is garbage collected.
+/** @type {SpeechSynthesisUtterance | null} Kept referenced: some browsers drop an utterance that is garbage collected. */
+let current = null;
 
 function pickVoice() {
   const english = synth.getVoices().filter((v) => /^en\b|^en_/i.test(v.lang));
@@ -21,6 +23,7 @@ if (synth) {
   synth.addEventListener?.('voiceschanged', pickVoice);
 }
 
+/** @param {string} text */
 export function speak(text) {
   if (!synth) return;
   // A slow voice must never queue up and fall behind the count.

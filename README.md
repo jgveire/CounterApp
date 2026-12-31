@@ -7,6 +7,7 @@ The settings button turns the countdown and the motivations on or off.
 
 - Run locally: `node serve.mjs`, then open http://localhost:4321
 - Run the tests: `node --test`
+- Check the types: `npm ci` once, then `npm run check`. The types are in JSDoc comments, so there is nothing to compile.
 - Run with Docker: `docker run -p 8080:8080 ghcr.io/jgveire/counterapp`, then open http://localhost:8080
 
 Every push to `main` runs the tests and publishes a new image, tagged `latest` and `sha-<commit>`.

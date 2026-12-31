@@ -1,6 +1,7 @@
 // Opens from the saved copy, so starting doesn't wait for the network. Each start also fetches the files in the
 // background, so a new version shows up the next time the app is opened.
 
+const worker = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
 const CACHE = 'count-v5';
 const FILES = [
   './', 'style.css', 'app.js', 'counting.js', 'speech.js', 'wake-lock.js', 'ticker.js',
@@ -8,17 +9,17 @@ const FILES = [
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
-self.addEventListener('install', (event) => {
+worker.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
-  self.skipWaiting();
+  worker.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+worker.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
       if (key.startsWith('count-') && key !== CACHE) await caches.delete(key);
     }
-    await self.clients.claim();
+    await worker.clients.claim();
   })());
 });
 
@@ -30,7 +31,7 @@ async function refresh() {
   await Promise.all(FILES.map((file, index) => cache.put(file, responses[index])));
 }
 
-self.addEventListener('fetch', (event) => {
+worker.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
   if (request.mode === 'navigate') event.waitUntil(refresh().catch(() => { /* Offline: keep the saved copy. */ }));

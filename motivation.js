@@ -11,8 +11,9 @@ export const MOTIVATIONS = [
   'Great effort',
 ];
 
+/** @type {string[]} */
 let remaining = [];
-let last = null;
+let last = '';
 
 /** A random motivation. Each one is used once before any comes back, and never twice in a row. */
 export function nextMotivation(random = Math.random) {

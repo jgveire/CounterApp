@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

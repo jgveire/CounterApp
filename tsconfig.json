@@ -1,0 +1,16 @@
+{
+  // Only checks the types in the JavaScript files; nothing is compiled.
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "types": []
+  },
+  "include": ["*.js"],
+  "exclude": ["sw.js", "ticker.js"]
+}

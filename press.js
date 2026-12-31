@@ -4,7 +4,7 @@
 const MIN_PRESS_MS = 100;
 
 document.addEventListener('pointerdown', (event) => {
-  const button = event.target.closest('button');
+  const button = event.target instanceof Element ? event.target.closest('button') : null;
   if (!button) return;
   const pressedAt = performance.now();
   button.classList.add('pressed');

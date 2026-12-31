@@ -1,0 +1,9 @@
+{
+  // The workers have no page, so they are checked against the worker APIs.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es2022", "webworker"]
+  },
+  "include": ["sw.js", "ticker.js"],
+  "exclude": []
+}

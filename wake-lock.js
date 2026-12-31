@@ -1,6 +1,7 @@
 // Keeps the screen on while a round runs. Needs https (or localhost).
 
 let wanted = false;
+/** @type {WakeLockSentinel | null} */
 let lock = null;
 
 async function acquire() {

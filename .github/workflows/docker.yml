@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 24
 
+      - run: npm ci
+      - run: npm run check
       - run: node --test
 
       # A builder of its own: the runner's Docker tries to reuse layers of its preinstalled images, which breaks the push.

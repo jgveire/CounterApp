@@ -1,11 +1,15 @@
 // The settings screen. Choices are kept on this device only.
 
-const dialog = document.getElementById('settings');
-const countdown = document.getElementById('countdown');
-const motivation = document.getElementById('motivation');
-const gear = document.getElementById('open-settings');
+const dialog = /** @type {HTMLDialogElement} */ (document.getElementById('settings'));
+const countdown = /** @type {HTMLInputElement} */ (document.getElementById('countdown'));
+const motivation = /** @type {HTMLInputElement} */ (document.getElementById('motivation'));
+const gear = /** @type {HTMLButtonElement} */ (document.getElementById('open-settings'));
 
-/** Connects a switch to its saved choice, which is on unless it was turned off. */
+/**
+ * Connects a switch to its saved choice, which is on unless it was turned off.
+ * @param {HTMLInputElement} input
+ * @param {string} key
+ */
 function remember(input, key) {
   try {
     input.checked = localStorage.getItem(key) !== 'off';

@@ -2,5 +2,7 @@
 .github
 .claude
 deploy
+node_modules
+*.json
 *.mjs
 README.md

@@ -13,14 +13,17 @@ const VOICE_GAP_SECONDS = 0.15;
 // Start and Stop share one spot, so a double tap must not undo itself.
 const DOUBLE_TAP_MS = 500;
 
-const message = document.getElementById('message');
-const number = document.getElementById('number');
-const button = document.getElementById('button');
-const reset = document.getElementById('reset');
+const message = /** @type {HTMLElement} */ (document.getElementById('message'));
+const number = /** @type {HTMLElement} */ (document.getElementById('number'));
+const button = /** @type {HTMLButtonElement} */ (document.getElementById('button'));
+const reset = /** @type {HTMLButtonElement} */ (document.getElementById('reset'));
 
 let zeroAt = 0; // Clock time at which "Go" is reached.
-let ticker = null; // Set while a round runs.
-let stoppedAt = null; // Seconds counted when stopped; Start continues from here.
+/** @type {number | null} Set while a round runs. */
+let ticker = null;
+/** @type {number | null} Seconds counted when stopped; Start continues from here. */
+let stoppedAt = null;
+/** @type {number | null} */
 let lastSecond = null;
 let messageSecond = 0;
 let lastPress = -Infinity;
@@ -33,11 +36,13 @@ backgroundTicker.addEventListener('message', () => {
 
 const elapsed = () => (Date.now() - zeroAt) / 1000;
 
+/** @param {string} text @param {number | null} value */
 function show(text, value) {
   message.textContent = text;
-  number.textContent = value ?? '';
+  number.textContent = String(value ?? '');
 }
 
+/** @param {boolean} running */
 function setButtons(running) {
   let label = 'Start';
   if (running) label = 'Stop';
@@ -79,7 +84,7 @@ function tick() {
 
   const say = moment.motivate && motivationEnabled() ? nextMotivation() : moment.say;
 
-  number.textContent = moment.number ?? '';
+  number.textContent = String(moment.number ?? '');
   if (moment.phase === 'ready') {
     message.textContent = 'Get ready';
   } else if (say) {
@@ -105,8 +110,9 @@ function stop() {
   }
 }
 
+/** @param {string} text @param {number | null} value */
 function end(text, value) {
-  clearInterval(ticker);
+  if (ticker !== null) clearInterval(ticker);
   backgroundTicker.postMessage(0);
   ticker = null;
   letScreenSleep();
