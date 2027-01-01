@@ -67,11 +67,14 @@ main {
   min-height: 2.4em;
   display: grid;
   place-items: center;
-  font-size: min(9vw, 7vh);
+  font-size: min(var(--message-size, 9vw), 7vh);
   font-weight: 500;
   line-height: 1.2;
   text-shadow: 0 2px 6px var(--shadow);
 }
+
+/* Dutch writes numbers as one long word, which can't wrap. */
+:root:lang(nl) { --message-size: 7.5vw; }
 
 #number {
   grid-area: number;
@@ -83,6 +86,9 @@ main {
   font-variant-numeric: tabular-nums;
   text-shadow: 0 3px 10px var(--shadow);
 }
+
+/* Up to 60:00. */
+#number.clock { font-size: min(32vw, 42vh); }
 
 #controls {
   grid-area: button;
@@ -161,7 +167,8 @@ main {
 }
 
 button:focus-visible,
-input:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
+input:focus-visible,
+select:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
 
 #open-settings {
   position: absolute;
@@ -252,6 +259,17 @@ dialog input::before {
 dialog input:checked { background: #2c7fc0; }
 dialog input:checked::before { translate: 24px; }
 
+dialog select {
+  padding: 8px 10px;
+  border: 1px solid #7b8794;
+  border-radius: 10px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
 .done {
   padding: 14px;
   border: 0;
@@ -275,6 +293,7 @@ dialog input:checked::before { translate: 24px; }
 
   #message { font-size: min(6vw, 11vh); }
   #number { font-size: min(24vw, 50vh); }
+  #number.clock { font-size: min(20vw, 50vh); }
   #controls { grid-template: "." 1fr "button" auto "reset" 1fr / auto; }
   #button { width: min(22.4vw, 42vh); }
   #reset { place-self: end center; width: min(10vw, 17vh); }

@@ -6,8 +6,10 @@ export const COUNTDOWN_SECONDS = 3;
 export const GET_READY_SECONDS = 3;
 export const LEAD_SECONDS = GET_READY_SECONDS + COUNTDOWN_SECONDS;
 export const LIMIT_SECONDS = 60 * 60;
-// Seconds after each full minute, so the time has been said first.
+// Seconds after a full minute, so the time has been said first.
 export const MOTIVATION_DELAY_SECONDS = 3;
+
+/** What is announced: every ten seconds, or every minute. @typedef {'seconds' | 'minutes'} Unit */
 
 /**
  * What the app shows and says during one second.
@@ -19,47 +21,35 @@ export const MOTIVATION_DELAY_SECONDS = 3;
  * @property {boolean} motivate True when it is time for a motivation.
  */
 
-const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
-  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen',
-  'eighteen', 'nineteen'];
-const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-
-/** @param {number} n @returns {string} */
-function words(n) {
-  if (n < 20) return ONES[n];
-  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
-  const [size, name] = n < 1000 ? [100, 'hundred'] : [1000, 'thousand'];
-  return `${words(Math.floor(n / size))} ${name}` + (n % size ? ' ' + words(n % size) : '');
-}
-
-/** 110 -> "One hundred ten" @param {number} n */
-export function toWords(n) {
-  const text = words(n);
-  return text[0].toUpperCase() + text.slice(1);
-}
-
 /**
  * What the app shows and says during the second that contains `time`.
  * @param {number} time
+ * @param {import('./texts.js').Texts} texts
+ * @param {Unit} unit
  * @returns {Moment}
  */
-export function momentAt(time) {
+export function momentAt(time, texts, unit) {
   const second = Math.min(Math.floor(time), LIMIT_SECONDS);
 
   if (second < -COUNTDOWN_SECONDS) {
-    return { phase: 'ready', second, number: null, say: second === -LEAD_SECONDS ? 'Get ready' : null, motivate: false };
+    return { phase: 'ready', second, number: null, say: second === -LEAD_SECONDS ? texts.labels.ready : null, motivate: false };
   }
   if (second < 0) {
-    return { phase: 'ready', second, number: -second, say: toWords(-second), motivate: false };
+    return { phase: 'ready', second, number: -second, say: texts.number(-second), motivate: false };
   }
   let say = null;
-  if (second === 0) say = 'Go';
-  else if (second % 10 === 0) say = toWords(second);
+  if (second === 0) say = texts.go;
+  else if (unit === 'minutes') say = second % 60 === 0 ? texts.minutes(second / 60) : null;
+  else if (second % 10 === 0) say = texts.number(second);
+  const motivationEvery = (unit === 'minutes' ? 5 : 1) * 60;
   return {
     phase: second >= LIMIT_SECONDS ? 'finished' : 'counting',
     second,
     number: second,
     say,
-    motivate: second >= 60 && second % 60 === MOTIVATION_DELAY_SECONDS,
+    motivate: second >= motivationEvery && second % motivationEvery === MOTIVATION_DELAY_SECONDS,
   };
 }
+
+/** 65 -> "1:05" @param {number} seconds */
+export const toClock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;

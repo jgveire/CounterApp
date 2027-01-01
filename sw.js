@@ -2,16 +2,19 @@
 // background, so a new version shows up the next time the app is opened.
 
 const worker = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
-const CACHE = 'count-v5';
+// Raise the number with every change to this file, so a new worker never touches the files of the one in use.
+const CACHE = 'count-v6';
+// Long enough for the page to load completely from the saved copy before that is replaced.
+const REFRESH_DELAY_MS = 3000;
 const FILES = [
   './', 'style.css', 'app.js', 'counting.js', 'speech.js', 'wake-lock.js', 'ticker.js',
-  'motivation.js', 'settings.js', 'press.js',
+  'motivation.js', 'settings.js', 'press.js', 'language.js', 'texts.js', 'storage.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
+// A new worker takes over once the app is closed, so an open page never gets files of two versions.
 worker.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
-  worker.skipWaiting();
 });
 
 worker.addEventListener('activate', (event) => {
@@ -25,6 +28,7 @@ worker.addEventListener('activate', (event) => {
 
 // Saves the files only when all of them arrived, so the saved copy never mixes two versions.
 async function refresh() {
+  await new Promise((resolve) => setTimeout(resolve, REFRESH_DELAY_MS));
   const responses = await Promise.all(FILES.map((file) => fetch(file, { cache: 'no-cache' })));
   if (!responses.every((response) => response.ok)) return;
   const cache = await caches.open(CACHE);

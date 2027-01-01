@@ -1,8 +1,13 @@
 // The settings screen. Choices are kept on this device only.
 
+import { translatePage } from './language.js';
+import { load, rememberChoice, store } from './storage.js';
+
 const dialog = /** @type {HTMLDialogElement} */ (document.getElementById('settings'));
 const countdown = /** @type {HTMLInputElement} */ (document.getElementById('countdown'));
 const motivation = /** @type {HTMLInputElement} */ (document.getElementById('motivation'));
+const motivationHelp = /** @type {HTMLElement} */ (document.getElementById('motivation-help'));
+const unitSelect = /** @type {HTMLSelectElement} */ (document.getElementById('unit'));
 const gear = /** @type {HTMLButtonElement} */ (document.getElementById('open-settings'));
 
 /**
@@ -11,22 +16,32 @@ const gear = /** @type {HTMLButtonElement} */ (document.getElementById('open-set
  * @param {string} key
  */
 function remember(input, key) {
-  try {
-    input.checked = localStorage.getItem(key) !== 'off';
-  } catch {
-    input.checked = true; // Storage is blocked: use the default.
-  }
-  input.addEventListener('change', () => {
-    try {
-      localStorage.setItem(key, input.checked ? 'on' : 'off');
-    } catch {
-      // The choice still applies until the app is closed.
-    }
-  });
+  input.checked = load(key) !== 'off';
+  input.addEventListener('change', () => store(key, input.checked ? 'on' : 'off'));
 }
 
 remember(countdown, 'count.countdown');
 remember(motivation, 'count.motivation');
+rememberChoice(unitSelect, 'count.unit');
+
+/** @returns {import('./counting.js').Unit} */
+export const unit = () => (unitSelect.value === 'minutes' ? 'minutes' : 'seconds');
+
+/**
+ * Calls back after another unit was chosen.
+ * @param {() => void} callback
+ */
+export function onUnitChange(callback) {
+  unitSelect.addEventListener('change', callback);
+}
+
+// How often a motivation comes depends on the unit.
+function explainMotivation() {
+  motivationHelp.dataset.text = unit() === 'minutes' ? 'motivationHelpMinutes' : 'motivationHelp';
+  translatePage();
+}
+explainMotivation();
+onUnitChange(explainMotivation);
 
 // The panel grows out of the gear, so its animation starts at the center of the gear.
 function aimAtGear() {
